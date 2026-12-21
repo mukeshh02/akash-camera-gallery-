@@ -61,7 +61,7 @@ export default function HiddenImageView(props) {
             <Button
               variant="success"
               disabled={isLoading}
-              onClick={() => HandleEdits("/api/gdrive/un-hidefiles", "PUT")}
+              onClick={() => HandleEdits("/client-gallery/api/gdrive/un-hidefiles", "PUT")}
             >
               {isLoading ? "Unhiding .." : "Unhide Selected"}
             </Button>

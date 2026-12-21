@@ -23,7 +23,7 @@ export default function Header() {
           style={{ padding: "0.65rem 0" }}
         >
           <Navbar.Brand
-            href="/"
+            href="/client-gallery"
             className="d-flex align-items-center"
             style={{
               fontWeight: 500,
@@ -34,7 +34,7 @@ export default function Header() {
             }}
           >
             <img
-              src="/acp-logo-header.png"
+              src="/client-gallery/acp-logo-header.png"
               alt={BRAND.companyName}
               style={{
                 height: "36px",
@@ -55,7 +55,7 @@ export default function Header() {
 
             {!session && process.env.NEXT_PUBLIC_ENABLE_AUTH === "true" && (
               <a
-                href="/api/auth/signin"
+                href="/client-gallery/api/auth/signin"
                 onClick={(e) => {
                   e.preventDefault()
                   signIn()
@@ -79,7 +79,7 @@ export default function Header() {
 
                 <Nav.Link className="email">{session.user.email}</Nav.Link>
                 <a
-                  href="/api/auth/signout"
+                  href="/client-gallery/api/auth/signout"
                   onClick={() => {
                     signOut()
                   }}

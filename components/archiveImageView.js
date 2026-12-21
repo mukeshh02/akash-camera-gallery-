@@ -63,7 +63,7 @@ export default function ArchivedImageView(props) {
               variant="success"
               disabled={isLoading}
               onClick={() =>
-                HandleEdits("/api/gdrive/un-archivefiles", "PUT")
+                HandleEdits("/client-gallery/api/gdrive/un-archivefiles", "PUT")
               }
             >
               {isLoading ? "Unarchiving .." : "Unarchive Selected"}

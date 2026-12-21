@@ -13,8 +13,8 @@ const MyApp = ({ Component, pageProps }) => {
   const content = (
     <>
       <Head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="icon" href="/client-gallery/favicon.ico" />
+        <link rel="shortcut icon" href="/client-gallery/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

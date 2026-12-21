@@ -209,7 +209,7 @@ export default function ImageView({
               <Button
                 variant="success"
                 disabled={isLoading}
-                onClick={() => HandleEdits("/api/gdrive/hidefiles", "PUT")}
+                onClick={() => HandleEdits("/client-gallery/api/gdrive/hidefiles", "PUT")}
               >
                 {isLoading ? "Hiding .." : "Hide Selected"}
               </Button>
@@ -220,7 +220,7 @@ export default function ImageView({
               <Button
                 variant="danger"
                 disabled={isLoading}
-                onClick={() => HandleEdits("/api/gdrive/deletefiles", "DELETE")}
+                onClick={() => HandleEdits("/client-gallery/api/gdrive/deletefiles", "DELETE")}
               >
                 {isLoading ? "Deleting .." : "Delete Selected"}
               </Button>
@@ -231,7 +231,7 @@ export default function ImageView({
               <Button
                 variant="dark"
                 disabled={isLoading}
-                onClick={() => HandleEdits("/api/gdrive/archivefiles", "PUT")}
+                onClick={() => HandleEdits("/client-gallery/api/gdrive/archivefiles", "PUT")}
               >
                 {isLoading ? "Archiving .." : "Archive Selected"}
               </Button>

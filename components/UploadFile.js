@@ -22,7 +22,7 @@ export default function UploadFiles() {
     for (const file in acceptedFiles) {
       data.append("files", acceptedFiles[file])
     }
-    fetch("/api/gdrive/uploadfiles", {
+    fetch("/client-gallery/api/gdrive/uploadfiles", {
       method: "POST",
       body: data,
     })

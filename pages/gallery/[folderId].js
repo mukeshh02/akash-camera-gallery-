@@ -50,7 +50,7 @@ export default function ClientGalleryPage({
     const viewKey = `akash_viewed_${slug}`
     if (sessionStorage.getItem(viewKey)) return
     sessionStorage.setItem(viewKey, "1")
-    fetch("/api/gallery/track", {
+    fetch("/client-gallery/api/gallery/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slug, metric: "views" }),
@@ -80,7 +80,7 @@ export default function ClientGalleryPage({
   }
 
   const trackDownload = () => {
-    fetch("/api/gallery/track", {
+    fetch("/client-gallery/api/gallery/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slug, metric: "downloads" }),
@@ -92,7 +92,7 @@ export default function ClientGalleryPage({
     setPinError("")
     setPinLoading(true)
     try {
-      const res = await fetch("/api/gallery/verify-pin", {
+      const res = await fetch("/client-gallery/api/gallery/verify-pin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug, pin: pinInput }),
@@ -114,7 +114,7 @@ export default function ClientGalleryPage({
     if (visibleFiles.length === 0) return
     setZipLoading(true)
     try {
-      const res = await fetch("/api/gallery/download-zip", {
+      const res = await fetch("/client-gallery/api/gallery/download-zip", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -145,7 +145,7 @@ export default function ClientGalleryPage({
       .filter((f) => favorites.includes(f.id))
       .map((f) => f.name || f.id)
 
-    await fetch("/api/gallery/track", {
+    await fetch("/client-gallery/api/gallery/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -255,7 +255,7 @@ export default function ClientGalleryPage({
         <div className="cover-hero-overlay" />
         <div className="cover-hero-content">
           <img
-            src="/acp-logo-header.png"
+            src="/client-gallery/acp-logo-header.png"
             alt={BRAND.companyName}
             className="cover-logo"
           />
@@ -497,7 +497,7 @@ export default function ClientGalleryPage({
 
       <footer className="gallery-luxury-footer">
         <img
-          src="/acp-logo-header.png"
+          src="/client-gallery/acp-logo-header.png"
           alt={BRAND.companyName}
           className="footer-logo"
         />
@@ -531,7 +531,7 @@ export default function ClientGalleryPage({
         aria-label="Chat on WhatsApp"
         title="Chat with Akash Camera on WhatsApp"
       >
-        <img src="/whatsapp.svg" alt="WhatsApp" />
+        <img src="/client-gallery/whatsapp.svg" alt="WhatsApp" />
       </a>
     </div>
   )

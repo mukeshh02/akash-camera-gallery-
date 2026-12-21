@@ -56,7 +56,7 @@ export default function Home({
 
   const copyShareUrl = (slug) => {
     if (typeof window === "undefined") return
-    const fullUrl = `${window.location.origin}/gallery/${slug}`
+    const fullUrl = `${window.location.origin}/client-gallery/gallery/${slug}`
     navigator.clipboard.writeText(fullUrl)
     setCopiedSlug(slug)
     setTimeout(() => setCopiedSlug(""), 2500)
@@ -69,7 +69,7 @@ export default function Home({
 
     setSaving(true)
     try {
-      const res = await fetch("/api/gallery", {
+      const res = await fetch("/client-gallery/api/gallery", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -98,7 +98,7 @@ export default function Home({
   }
 
   const handleDeleteGallery = async (slug) => {
-    const res = await fetch(`/api/gallery?slug=${encodeURIComponent(slug)}`, {
+    const res = await fetch(`/client-gallery/api/gallery?slug=${encodeURIComponent(slug)}`, {
       method: "DELETE",
     })
     const data = await res.json()
@@ -106,7 +106,7 @@ export default function Home({
   }
 
   const handleChangeGalleryLayout = async (slug, nextLayout) => {
-    const res = await fetch("/api/gallery", {
+    const res = await fetch("/client-gallery/api/gallery", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slug, layout: nextLayout }),
@@ -203,7 +203,7 @@ export default function Home({
               <div className="studio-field">
                 <label className="studio-label">Short URL Slug</label>
                 <div className="studio-slug-wrap">
-                  <span className="studio-slug-prefix">/gallery/</span>
+                  <span className="studio-slug-prefix">/client-gallery/gallery/</span>
                   <input
                     className="studio-slug-input"
                     type="text"
@@ -277,7 +277,7 @@ export default function Home({
                     <div className="gallery-row-title-line">
                       <span className="gallery-row-title">{g.title}</span>
                       <a
-                        href={`/gallery/${g.slug}`}
+                        href={`/client-gallery/gallery/${g.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="gallery-row-slug"
@@ -353,7 +353,7 @@ export default function Home({
                     </button>
                     <a
                       className="studio-action-btn dark"
-                      href={`/gallery/${g.slug}`}
+                      href={`/client-gallery/gallery/${g.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -406,7 +406,7 @@ export default function Home({
 
       <footer className="gallery-luxury-footer">
         <img
-          src="/acp-logo-header.png"
+          src="/client-gallery/acp-logo-header.png"
           alt={BRAND.companyName}
           className="footer-logo"
         />

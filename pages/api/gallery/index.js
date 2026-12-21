@@ -34,7 +34,7 @@ export default function handler(req, res) {
   }
 
   if (req.method === "DELETE") {
-    const { slug } = req.body || req.query || {}
+    const slug = (req.query && req.query.slug) || (req.body && req.body.slug)
     if (!slug) {
       return res.status(400).json({ error: "Slug is required" })
     }

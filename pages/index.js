@@ -444,7 +444,14 @@ export default function Home({
 }
 
 export async function getServerSideProps(context) {
-  const session = await getSession(context)
+  let session = null
+  if (process.env.NEXT_PUBLIC_ENABLE_AUTH === "true") {
+    try {
+      session = await getSession(context)
+    } catch {
+      session = null
+    }
+  }
   const { files, folderName, isDemo, error } = await fetchDriveFolderPhotos()
   const initialGalleries = listGalleries()
   return {

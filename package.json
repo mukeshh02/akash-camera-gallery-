@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "bootstrap": "^4.5.3",
-    "googleapis": "39",
+    "googleapis": "191",
     "jszip": "^3.10.2",
     "multer": "^1.4.2",
     "next": "11.1.3",

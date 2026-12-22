@@ -415,7 +415,7 @@ a {
 .masonry-columns {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 10px;
 }
 
 .masonry-column {
@@ -423,20 +423,20 @@ a {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
-/* Uniform Clean Grid Layout */
+/* Uniform Uncropped Grid (CSS columns: zero blank space, zero cropping!) */
 .uniform-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  display: block;
+  column-count: 4;
+  column-gap: 10px;
 }
 
 @media (max-width: 1080px) {
   .uniform-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    column-count: 3;
+    column-gap: 10px;
   }
 }
 
@@ -485,8 +485,8 @@ a {
     gap: 8px;
   }
   .uniform-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    column-count: 2;
+    column-gap: 8px;
   }
   .gallery-luxury-footer {
     padding: 3rem 1.25rem 5.75rem;
@@ -498,43 +498,54 @@ a {
 }
 
 .uniform-grid .masonry-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 10px;
   background-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .uniform-grid .masonry-item {
+    margin-bottom: 8px;
+  }
 }
 
 .uniform-grid .masonry-item img {
   width: 100%;
   height: auto;
-  object-fit: contain;
+  display: block;
 }
 
-/* Editorial Large Showcase Layout */
+/* Editorial Large Showcase Layout (CSS columns: zero blank space, zero cropping!) */
 .editorial-grid {
   max-width: 1240px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  align-items: start;
+  display: block;
+  column-count: 2;
+  column-gap: 16px;
 }
 
 @media (max-width: 768px) {
   .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    column-count: 1;
   }
 }
 
 .editorial-grid .masonry-item {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 16px;
   background-color: transparent;
 }
 
 .editorial-grid .masonry-item img {
   width: 100%;
   height: auto;
-  object-fit: contain;
+  display: block;
 }
 
 /* Photo Card Presentation */

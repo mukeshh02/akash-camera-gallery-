@@ -1,5 +1,6 @@
 import {
   deleteGallery,
+  isRedisConfigured,
   listGalleries,
   updateGalleryLayout,
   upsertGallery,
@@ -8,7 +9,10 @@ import {
 export default async function handler(req, res) {
   if (req.method === "GET") {
     const galleries = await listGalleries()
-    return res.status(200).json({ galleries })
+    return res.status(200).json({
+      galleries,
+      storage: isRedisConfigured() ? "redis" : "fallback",
+    })
   }
 
   if (req.method === "POST") {

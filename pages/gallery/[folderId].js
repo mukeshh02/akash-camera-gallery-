@@ -541,7 +541,14 @@ export async function getServerSideProps({ params, query }) {
   const { folderId: slugOrId } = params
   const savedGallery = getGalleryBySlug(slugOrId)
 
-  const targetFolderId = savedGallery ? savedGallery.folderId : slugOrId
+  const queryFolderId =
+    typeof query.fid === "string" && query.fid.trim()
+      ? query.fid.trim()
+      : null
+
+  const targetFolderId =
+    queryFolderId || (savedGallery ? savedGallery.folderId : slugOrId)
+
   const { files, albums, folderName, isDemo, error } =
     await fetchDriveFolderPhotos(targetFolderId)
 
@@ -550,13 +557,20 @@ export async function getServerSideProps({ params, query }) {
     (savedGallery && savedGallery.title) ||
     folderName
 
+  const queryLayout =
+    typeof query.layout === "string" &&
+    ["masonry", "grid", "editorial"].includes(query.layout)
+      ? query.layout
+      : null
+
   return {
     props: {
       files,
       albums,
       title,
       slug: savedGallery ? savedGallery.slug : slugOrId,
-      defaultLayout: (savedGallery && savedGallery.layout) || "masonry",
+      defaultLayout:
+        queryLayout || (savedGallery && savedGallery.layout) || "masonry",
       requiresPin: Boolean(savedGallery && savedGallery.pin),
       isDemo,
       error,

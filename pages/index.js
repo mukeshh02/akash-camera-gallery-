@@ -54,9 +54,29 @@ export default function Home({
     }
   }
 
-  const copyShareUrl = (slug) => {
+  const buildSharePath = (gOrSlug) => {
+    const g =
+      typeof gOrSlug === "string"
+        ? galleries.find((item) => item.slug === gOrSlug) || { slug: gOrSlug }
+        : gOrSlug
+    const params = new URLSearchParams()
+    if (g.folderId && g.folderId !== "demo") {
+      params.set("fid", g.folderId)
+    }
+    if (g.title) {
+      params.set("title", g.title)
+    }
+    if (g.layout && g.layout !== "masonry") {
+      params.set("layout", g.layout)
+    }
+    const qs = params.toString()
+    return `/client-gallery/gallery/${g.slug}${qs ? `?${qs}` : ""}`
+  }
+
+  const copyShareUrl = (gOrSlug) => {
     if (typeof window === "undefined") return
-    const fullUrl = `${window.location.origin}/client-gallery/gallery/${slug}`
+    const slug = typeof gOrSlug === "string" ? gOrSlug : gOrSlug.slug
+    const fullUrl = `${window.location.origin}${buildSharePath(gOrSlug)}`
     navigator.clipboard.writeText(fullUrl)
     setCopiedSlug(slug)
     setTimeout(() => setCopiedSlug(""), 2500)
@@ -86,7 +106,7 @@ export default function Home({
           const filtered = prev.filter((g) => g.slug !== data.gallery.slug)
           return [data.gallery, ...filtered]
         })
-        copyShareUrl(data.gallery.slug)
+        copyShareUrl(data.gallery)
         setDriveInput("")
         setEventTitle("")
         setCustomSlug("")
@@ -277,7 +297,7 @@ export default function Home({
                     <div className="gallery-row-title-line">
                       <span className="gallery-row-title">{g.title}</span>
                       <a
-                        href={`/client-gallery/gallery/${g.slug}`}
+                        href={buildSharePath(g)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="gallery-row-slug"
@@ -347,13 +367,13 @@ export default function Home({
                     <button
                       type="button"
                       className="studio-action-btn"
-                      onClick={() => copyShareUrl(g.slug)}
+                      onClick={() => copyShareUrl(g)}
                     >
                       {copiedSlug === g.slug ? "Copied!" : "Copy Link"}
                     </button>
                     <a
                       className="studio-action-btn dark"
-                      href={`/client-gallery/gallery/${g.slug}`}
+                      href={buildSharePath(g)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

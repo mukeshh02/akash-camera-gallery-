@@ -5,9 +5,10 @@ import {
   upsertGallery,
 } from "../../../lib/galleryStore"
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ galleries: listGalleries() })
+    const galleries = await listGalleries()
+    return res.status(200).json({ galleries })
   }
 
   if (req.method === "POST") {
@@ -17,7 +18,7 @@ export default function handler(req, res) {
         .status(400)
         .json({ error: "Folder ID or Event Title is required" })
     }
-    const gallery = upsertGallery({ slug, folderId, title, pin, layout })
+    const gallery = await upsertGallery({ slug, folderId, title, pin, layout })
     return res.status(200).json({ gallery })
   }
 
@@ -26,7 +27,7 @@ export default function handler(req, res) {
     if (!slug || !layout) {
       return res.status(400).json({ error: "slug and layout are required" })
     }
-    const gallery = updateGalleryLayout(slug, layout)
+    const gallery = await updateGalleryLayout(slug, layout)
     if (!gallery) {
       return res.status(404).json({ error: "Gallery not found" })
     }
@@ -38,7 +39,7 @@ export default function handler(req, res) {
     if (!slug) {
       return res.status(400).json({ error: "Slug is required" })
     }
-    const galleries = deleteGallery(slug)
+    const galleries = await deleteGallery(slug)
     return res.status(200).json({ galleries })
   }
 

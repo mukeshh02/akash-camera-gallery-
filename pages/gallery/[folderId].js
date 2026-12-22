@@ -539,7 +539,7 @@ export default function ClientGalleryPage({
 
 export async function getServerSideProps({ params, query }) {
   const { folderId: slugOrId } = params
-  const savedGallery = getGalleryBySlug(slugOrId)
+  const savedGallery = await getGalleryBySlug(slugOrId)
 
   const queryFolderId =
     typeof query.fid === "string" && query.fid.trim()

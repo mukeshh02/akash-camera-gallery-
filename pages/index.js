@@ -473,7 +473,7 @@ export async function getServerSideProps(context) {
     }
   }
   const { files, folderName, isDemo, error } = await fetchDriveFolderPhotos()
-  const initialGalleries = listGalleries()
+  const initialGalleries = await listGalleries()
   return {
     props: { session, files, folderName, isDemo, error, initialGalleries },
   }

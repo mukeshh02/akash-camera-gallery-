@@ -44,7 +44,7 @@ export default async function handler(req, res) {
 
     const zipBuffer = await zip.generateAsync({ type: "nodebuffer" })
     if (slug) {
-      incrementMetric(slug, "downloads")
+      await incrementMetric(slug, "downloads")
     }
 
     const safeFileName =

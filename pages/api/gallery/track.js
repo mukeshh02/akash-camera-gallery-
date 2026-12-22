@@ -3,7 +3,7 @@ import {
   saveFavoriteSubmission,
 } from "../../../lib/galleryStore"
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"])
     return res.status(405).end()
@@ -15,12 +15,15 @@ export default function handler(req, res) {
   }
 
   if (metric === "favorites") {
-    const updated = saveFavoriteSubmission(slug, { clientName, photoNames })
+    const updated = await saveFavoriteSubmission(slug, {
+      clientName,
+      photoNames,
+    })
     return res.status(200).json({ ok: true, gallery: updated })
   }
 
   if (metric === "views" || metric === "downloads") {
-    const updated = incrementMetric(slug, metric)
+    const updated = await incrementMetric(slug, metric)
     return res.status(200).json({ ok: true, gallery: updated })
   }
 

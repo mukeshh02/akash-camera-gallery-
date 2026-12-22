@@ -1,13 +1,13 @@
 import { getGalleryBySlug } from "../../../lib/galleryStore"
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"])
     return res.status(405).end()
   }
 
   const { slug, pin } = req.body || {}
-  const gallery = getGalleryBySlug(slug)
+  const gallery = await getGalleryBySlug(slug)
 
   if (!gallery || !gallery.pin) {
     return res.status(200).json({ ok: true })

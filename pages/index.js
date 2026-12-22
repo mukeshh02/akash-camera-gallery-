@@ -430,7 +430,6 @@ export default function Home({
           alt={BRAND.companyName}
           className="footer-logo"
         />
-        <div className="footer-brand">{BRAND.companyName}</div>
         <div className="footer-tagline">{BRAND.tagline}</div>
         <div className="footer-links">
           {BRAND.website && (

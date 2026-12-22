@@ -266,11 +266,6 @@ export default function ClientGalleryPage({
             alt={BRAND.companyName}
             className="cover-logo"
           />
-          <div className="cover-brand-row">
-            <span className="cover-ornament" />
-            <span className="cover-brand">{BRAND.companyName}</span>
-            <span className="cover-ornament" />
-          </div>
           <h1 className="cover-title">{title}</h1>
           <div className="cover-meta">
             <span>{BRAND.tagline}</span>
@@ -521,7 +516,6 @@ export default function ClientGalleryPage({
           alt={BRAND.companyName}
           className="footer-logo"
         />
-        <div className="footer-brand">{BRAND.companyName}</div>
         <div className="footer-tagline">{BRAND.tagline}</div>
         <div className="footer-divider" />
         <div className="footer-links">

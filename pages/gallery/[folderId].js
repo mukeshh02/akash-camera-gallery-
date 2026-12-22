@@ -67,6 +67,17 @@ export default function ClientGalleryPage({
     return files.filter((f) => f.album === activeTab)
   }, [files, activeTab, favorites])
 
+  const showHighlights = activeTab === "ALL" && files.length >= 4
+  const highlightFiles = useMemo(
+    () => (showHighlights ? files.slice(0, 3) : []),
+    [showHighlights, files]
+  )
+  const gridFiles = useMemo(() => {
+    if (!showHighlights) return visibleFiles
+    const highlightIds = new Set(highlightFiles.map((f) => f.id))
+    return visibleFiles.filter((f) => !highlightIds.has(f.id))
+  }, [showHighlights, highlightFiles, visibleFiles])
+
   const toggleFavorite = (fileId) => {
     setFavorites((prev) => {
       const next = prev.includes(fileId)
@@ -322,7 +333,7 @@ export default function ClientGalleryPage({
         </div>
       </section>
 
-      {activeTab === "ALL" && files.length >= 4 && (
+      {showHighlights && (
         <section className="gallery-highlights-section" aria-label="Featured highlights">
           <div className="gallery-highlights-header">
             <span className="gallery-intro-eyebrow" style={{ marginBottom: 0 }}>
@@ -330,7 +341,7 @@ export default function ClientGalleryPage({
             </span>
           </div>
           <div className="gallery-highlights-grid">
-            {files.slice(0, 3).map((file, idx) => (
+            {highlightFiles.map((file, idx) => (
               <div
                 key={file.id}
                 className={`highlight-card ${idx === 0 ? "highlight-lead" : ""}`}
@@ -442,7 +453,7 @@ export default function ClientGalleryPage({
       )}
 
       <ImageView
-        files={visibleFiles}
+        files={gridFiles}
         readOnly={true}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}

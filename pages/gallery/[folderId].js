@@ -246,21 +246,31 @@ export default function ClientGalleryPage({
         {coverImage && <meta property="og:image" content={coverImage} />}
       </Head>
 
-      <header
-        className="cover-hero"
-        style={
-          coverImage ? { backgroundImage: `url(${coverImage})` } : undefined
-        }
-      >
+      <header className="cover-hero">
+        {coverImage && (
+          <div
+            className="cover-hero-bg"
+            style={{ backgroundImage: `url(${coverImage})` }}
+            aria-hidden="true"
+          />
+        )}
         <div className="cover-hero-overlay" />
+        <div className="cover-inner-frame" aria-hidden="true" />
+        <div className="cover-topbar">
+          <span>{BRAND.companyName}</span>
+          <span>{files.length} Photographs</span>
+        </div>
         <div className="cover-hero-content">
           <img
             src="/client-gallery/acp-logo-header.png"
             alt={BRAND.companyName}
             className="cover-logo"
           />
-          <div className="cover-brand">{BRAND.companyName}</div>
-          <div className="cover-divider" />
+          <div className="cover-brand-row">
+            <span className="cover-ornament" />
+            <span className="cover-brand">{BRAND.companyName}</span>
+            <span className="cover-ornament" />
+          </div>
           <h1 className="cover-title">{title}</h1>
           <div className="cover-meta">
             <span>{BRAND.tagline}</span>
@@ -276,7 +286,7 @@ export default function ClientGalleryPage({
                 if (el) el.scrollIntoView({ behavior: "smooth" })
               }}
             >
-              View Gallery
+              Open Gallery
             </button>
             <button
               type="button"
@@ -288,7 +298,66 @@ export default function ClientGalleryPage({
             </button>
           </div>
         </div>
+        <button
+          type="button"
+          className="cover-scroll-cue"
+          onClick={() => {
+            const el = document.getElementById("gallery-intro")
+            if (el) el.scrollIntoView({ behavior: "smooth" })
+          }}
+          aria-label="Scroll to gallery"
+        >
+          <span>Scroll</span>
+          <span className="cover-scroll-line" />
+        </button>
       </header>
+
+      <section id="gallery-intro" className="gallery-intro-band">
+        <div className="gallery-intro-eyebrow">Curated Collection</div>
+        <p className="gallery-intro-quote">
+          Every frame holds a moment worth keeping. Tap any photograph to view
+          in full resolution, save your favorites, or download the collection.
+        </p>
+        <div className="gallery-intro-stats">
+          <span>{files.length} High-Resolution Photos</span>
+          <span className="cover-meta-dot dark" />
+          <span>{favorites.length} Favorited</span>
+          <span className="cover-meta-dot dark" />
+          <span>Private Delivery</span>
+        </div>
+      </section>
+
+      {activeTab === "ALL" && files.length >= 4 && (
+        <section className="gallery-highlights-section" aria-label="Featured highlights">
+          <div className="gallery-highlights-header">
+            <span className="gallery-intro-eyebrow" style={{ marginBottom: 0 }}>
+              Featured Highlights
+            </span>
+          </div>
+          <div className="gallery-highlights-grid">
+            {files.slice(0, 3).map((file, idx) => (
+              <div
+                key={file.id}
+                className={`highlight-card ${idx === 0 ? "highlight-lead" : ""}`}
+                onClick={() => {
+                  const el = document.getElementById("gallery-grid-start")
+                  if (el) el.scrollIntoView({ behavior: "smooth" })
+                }}
+              >
+                <img
+                  src={getFullUrl(file)}
+                  alt={file.name || "Featured photo"}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                />
+                <div className="highlight-card-label">
+                  <span>0{idx + 1}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div id="gallery-grid-start" className="album-toolbar">
         <div className="album-toolbar-inner">
@@ -341,55 +410,6 @@ export default function ClientGalleryPage({
           </nav>
 
           <div className="album-actions">
-            <div className="toolbar-layout-group" role="group" aria-label="Layout mode">
-              <button
-                type="button"
-                className={`toolbar-icon-btn ${
-                  layoutMode === "masonry" ? "active" : ""
-                }`}
-                onClick={() => setLayoutMode("masonry")}
-                title="Masonry View"
-                aria-label="Masonry View"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="3" width="7" height="10" rx="1" />
-                  <rect x="14" y="3" width="7" height="6" rx="1" />
-                  <rect x="3" y="16" width="7" height="5" rx="1" />
-                  <rect x="14" y="12" width="7" height="9" rx="1" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className={`toolbar-icon-btn ${
-                  layoutMode === "grid" ? "active" : ""
-                }`}
-                onClick={() => setLayoutMode("grid")}
-                title="Classic Grid"
-                aria-label="Classic Grid"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="3" width="7" height="7" rx="1" />
-                  <rect x="3" y="14" width="7" height="7" rx="1" />
-                  <rect x="14" y="14" width="7" height="7" rx="1" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className={`toolbar-icon-btn ${
-                  layoutMode === "editorial" ? "active" : ""
-                }`}
-                onClick={() => setLayoutMode("editorial")}
-                title="Editorial Large"
-                aria-label="Editorial Large"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="4" width="8" height="16" rx="1" />
-                  <rect x="13" y="4" width="8" height="16" rx="1" />
-                </svg>
-              </button>
-            </div>
-
             {favorites.length > 0 && (
               <button
                 type="button"
@@ -503,6 +523,7 @@ export default function ClientGalleryPage({
         />
         <div className="footer-brand">{BRAND.companyName}</div>
         <div className="footer-tagline">{BRAND.tagline}</div>
+        <div className="footer-divider" />
         <div className="footer-links">
           {BRAND.website && (
             <a
@@ -510,9 +531,16 @@ export default function ClientGalleryPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {BRAND.website.replace(/^https?:\/\//, "")}
+              {BRAND.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             </a>
           )}
+          <a
+            href="https://www.instagram.com/akash.camera/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
           <button
             type="button"
             className="footer-top-btn"
@@ -533,6 +561,36 @@ export default function ClientGalleryPage({
       >
         <img src="/client-gallery/whatsapp.svg" alt="WhatsApp" />
       </a>
+
+      {favorites.length > 0 && (
+        <div className="floating-selection-bar">
+          <span className="floating-selection-text">
+            <strong>{favorites.length}</strong>{" "}
+            {favorites.length === 1 ? "photo" : "photos"} favorited
+          </span>
+          <button
+            type="button"
+            className="floating-selection-link"
+            onClick={() => {
+              setActiveTab("FAVORITES")
+              const el = document.getElementById("gallery-grid-start")
+              if (el) el.scrollIntoView({ behavior: "smooth" })
+            }}
+          >
+            View
+          </button>
+          <button
+            type="button"
+            className="floating-selection-cta"
+            onClick={() => {
+              setSelectionSent(false)
+              setShowSendModal(true)
+            }}
+          >
+            Send Selection
+          </button>
+        </div>
+      )}
     </div>
   )
 }

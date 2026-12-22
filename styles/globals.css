@@ -498,13 +498,16 @@ a {
 }
 
 .uniform-grid .masonry-item {
-  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
 }
 
 .uniform-grid .masonry-item img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 /* Editorial Large Showcase Layout */
@@ -514,6 +517,7 @@ a {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 28px;
+  align-items: start;
 }
 
 @media (max-width: 768px) {
@@ -524,13 +528,13 @@ a {
 }
 
 .editorial-grid .masonry-item {
-  aspect-ratio: 3 / 2;
+  background-color: transparent;
 }
 
 .editorial-grid .masonry-item img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 /* Photo Card Presentation */
@@ -1464,4 +1468,354 @@ a {
   font-family: "Cardo", Georgia, serif;
   font-size: 0.96rem;
   color: #6d6860;
+}
+
+/* Luxury Editorial Gallery Enhancements */
+.cover-hero {
+  min-height: 88vh;
+}
+
+.cover-inner-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(223, 208, 168, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .cover-hero {
+    min-height: 82vh;
+  }
+  .cover-inner-frame {
+    inset: 12px;
+  }
+}
+
+.cover-brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 1.15rem;
+}
+
+.cover-ornament {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: rgba(223, 208, 168, 0.65);
+}
+
+.cover-scroll-cue {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.64rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cover-scroll-cue:hover {
+  color: #dfd0a8;
+}
+
+.cover-scroll-line {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(
+    to bottom,
+    rgba(223, 208, 168, 0.9),
+    rgba(223, 208, 168, 0)
+  );
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleY(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.1);
+  }
+}
+
+.gallery-intro-band {
+  background: #faf9f6;
+  text-align: center;
+  padding: 4rem 1.5rem 3.25rem;
+  border-bottom: 1px solid #ede7da;
+}
+
+.gallery-intro-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8c7b4d;
+  margin-bottom: 0.9rem;
+}
+
+.gallery-intro-quote {
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.55;
+  color: #2b2824;
+  max-width: 680px;
+  margin: 0 auto 1.4rem;
+}
+
+.gallery-intro-stats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c7771;
+}
+
+.cover-meta-dot.dark {
+  background: #b8aa88;
+}
+
+.masonry-item-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  max-width: calc(100% - 62px);
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.masonry-item:hover .masonry-item-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-divider {
+  width: 42px;
+  height: 1px;
+  background: #d4c494;
+  margin: 0 auto 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .gallery-intro-band {
+    padding: 2.75rem 1.25rem 2.25rem;
+  }
+  .cover-scroll-cue {
+    bottom: 22px;
+  }
+}
+
+/* Ken Burns Cinematic Hero Layer + Minimal Top Strip */
+.cover-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: heroKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.cover-topbar {
+  position: absolute;
+  top: 34px;
+  left: 40px;
+  right: 40px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .cover-topbar {
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    font-size: 0.58rem;
+  }
+}
+
+/* Editorial Asymmetric Highlights Spread */
+.gallery-highlights-section {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 2.5rem 28px 1.25rem;
+}
+
+.gallery-highlights-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.gallery-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.highlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.highlight-card.highlight-lead {
+  grid-row: auto;
+}
+
+.highlight-card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 3px;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.highlight-card:hover img {
+  transform: scale(1.025);
+}
+
+.highlight-card-label {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+  .gallery-highlights-section {
+    padding: 1.75rem 12px 0.75rem;
+  }
+  .gallery-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .highlight-card.highlight-lead {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Floating Favorite Selection Pill Bar */
+.floating-selection-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 10px 9px 18px;
+  border-radius: 999px;
+  background: rgba(36, 33, 29, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #faf9f6;
+  border: 1px solid rgba(223, 208, 168, 0.32);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.floating-selection-text {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.floating-selection-link {
+  background: transparent;
+  border: none;
+  color: #dfd0a8;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.floating-selection-cta {
+  background: #8c7b4d;
+  border: none;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 7px 15px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.floating-selection-cta:hover {
+  background: #a1905e;
+}
+
+@media (max-width: 640px) {
+  .floating-selection-bar {
+    bottom: 18px;
+    left: 14px;
+    right: 76px;
+    transform: none;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+  }
 }

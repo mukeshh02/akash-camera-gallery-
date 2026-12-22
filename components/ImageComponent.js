@@ -107,6 +107,12 @@ export default function ImageComponent({
         </button>
       )}
 
+      {!showTicks && file.name && (
+        <div className="masonry-item-caption" title={file.name}>
+          {file.name.replace(/\.[a-z0-9]+$/i, "")}
+        </div>
+      )}
+
       {!showTicks && (
         <div
           className="masonry-item-actions"
